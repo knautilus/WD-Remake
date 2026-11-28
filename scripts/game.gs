@@ -562,7 +562,7 @@ func UseObject_229(idx)
 // Signpost
 func UseObject_262(idx)
 {
-	if (TryUseItem(idx, 107, 1, 0))
+	if (TryUseItem(idx, 107, 1))
 	{
 		Message0(TXT_SIGNPOST);
 		signTopIdx = BrushFind(263);
@@ -1162,7 +1162,7 @@ func ActionObject_301()
 
 func UseObject_301(idx)
 {
-	if (TryUseItem(idx, 119, 0, 0))
+	if (TryUseItem(idx, 119))
 	{
 		spellIdx = ObjFind(131);
 		if (InventoryFind(spellIdx)!=-1)
@@ -2519,7 +2519,7 @@ func UseObject_329(idx)
 	witchStatus = ObjGet(witchIdx, O_STATUS);
 	if (witchStatus==1)
 	{
-		if (TryUseItem(idx, 114, 1, 1))
+		if (TryUseItem(idx, 114, 1))
 		{
 			Message1(DLG_WITCH_17_D);
 			Message2(DLG_WITCH_18, COLOR_YELLOW);
@@ -2552,6 +2552,20 @@ func CollideObject_416_1()
 	blockIdx = BrushFind(417);
 	BrushSet(blockIdx, B_DRAW, 2);
 	GameCommand(CMD_REFRESH);
+}
+
+func UseObject_418(idx)
+{
+	witchIdx = ObjFind(329);
+	witchStatus = ObjGet(witchIdx, O_STATUS);
+	if (witchStatus<3)
+	{
+		if (TryUseItem(idx, 133))
+		{
+			Message2(DLG_WITCH_16, COLOR_YELLOW);
+			CM_EnterJump(-1, CM_DEFPOW);
+		}
+	}
 }
 
 /////////////////////////////////////////////////////////////////////////////////

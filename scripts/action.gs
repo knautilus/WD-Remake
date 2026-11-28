@@ -180,6 +180,9 @@ func UseObject( idx )
 
 func TryUseItem(idx, rightItemId, removeItem, commentChoice)
 {
+	if(!?removeItem) removeItem = 0;
+	if(!?commentChoice) commentChoice = 0;
+
 	handleIdx = ObjFind(rightItemId);
 	if (idx==-1 || handleIdx==-1)
 		return 0;
