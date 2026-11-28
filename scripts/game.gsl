@@ -159,9 +159,26 @@
 #def	DLG_WITCH_4 	"Who are you? Arh...\nYou are wearing her boots!\nHow dare you!"
 #def	DLG_WITCH_5_D	"I'm sorry. Couldn't\nyou just..."
 #def	DLG_WITCH_6 	"What's that?"
-#def	DLG_WITCH_7_D	"Oh, he's my pet...\nPogie. He won't hurt you."
+
 #def	DLG_WITCH_8 	"Well let's hope he tastes\nas good as he looks!"
 #def	DLG_WITCH_9_D	"No!"
+
+#def	DLG_WITCH_10 	"You again. Come for your\nprecious pet have we?"
+#def	DLG_WITCH_11_D	"Where's Pogie?"
+#def	DLG_WITCH_12 	"Half way to Narnia by now\nI would have thought."
+#def	DLG_WITCH_13_D	"What, you've locked him\nin the wardrobe?"
+#def	DLG_WITCH_14 	"Well I was short of cages,\nand he's got a nasty\nlittle bite."
+#def	DLG_WITCH_15_D	"You won't get away with this.\nI'll be back and you'll\nregret messing with me!"
+
+#def	DLG_WITCH_16 	"Stay back. I may not\nbe able to hurt you with\nthose boots on, but I can\nstop you coming closer."
+
+#def	DLG_WITCH_17_D	"Take that!"
+#def	DLG_WITCH_18 	"Oh no...\nI'm melting... Arh...."
+#def	DLG_WITCH_19 	"Arhhh..."
+#def	DLG_WITCH_20 	"Just kidding, I'm not\nthat dumb. Do you think\nI wear this as a\nfashion statement?"
+#def	DLG_WITCH_21 	"No, my cape and hat\nare waterproof."
+#def	DLG_WITCH_22 	"The brim on this hat...\nIt keeps the rain off\nand is so much better\nthan a brolly."
+#def	DLG_WITCH_23_D	"Um... I might have\nto rethink this, I'll\nbe back, you haven't\nseen the last of me."
 
 #def	DLG_VILLAGER	"Hi!"
 

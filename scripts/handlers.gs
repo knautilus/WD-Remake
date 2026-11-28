@@ -281,19 +281,17 @@ func HandlerJump()
 	pow = 0;
 	mat = ScrGetHandlerData(0);
 	// println("HANDLER JUMP (", mat, ")");
-	if( mat == -1 ) // key jump
+	if ( mat == -1 ) // key jump
 	{
 		// if stunned, refuse jump
 		if( PlayerGet(P_STUNLEVEL)>=STUN_LEVEL ) { ScrSetHandlerData(1,0); return; }
 		pow = CM_DEFPOW; // default jump
 	}
-	else
-	if( mat == MAT_JUMPFIX ) // fixed jump
-	{	
+	else if ( mat == MAT_JUMPFIX ) // fixed jump
+	{
 		pow = JUMPFIXPOW;
 	}
-	else
-	if( mat == MAT_JUMPPRO ) // progressive jump
+	else if ( mat == MAT_JUMPPRO ) // progressive jump
 	{
 		pow = PlayerGet(P_POW) / 2; // consider current power
 		if( GetKey(KEY_JUMP) )		pow += DIZ_POW; // boost

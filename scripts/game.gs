@@ -2429,9 +2429,9 @@ func ShopKeeperDisappears()
 }
 
 // Grand Dizzy dialogs
-func ActionObject_329()
+func ActionObject_413()
 {
-	granddIdx = ObjFind(329);
+	granddIdx = ObjFind(413);
 	granddStatus = ObjGet(granddIdx,O_STATUS);
 	if (granddStatus==0)
 	{
@@ -2477,9 +2477,9 @@ func ActionObject_329()
 	}
 }
 
-func UseObject_329(idx)
+func UseObject_413(idx)
 {
-	granddIdx = ObjFind(329);
+	granddIdx = ObjFind(413);
 	granddStatus = ObjGet(granddIdx,O_STATUS);
 	if (granddStatus==1)
 	{
@@ -2494,6 +2494,64 @@ func UseObject_329(idx)
 			GameCommand(CMD_REFRESH);
 		}
 	}
+}
+
+// Witch
+func CollideObject_329_1()
+{
+	witchIdx = ObjFind(329);
+	witchStatus = ObjGet(witchIdx, O_STATUS);
+	if (witchStatus==0)
+	{
+		Message2(DLG_WITCH_10, COLOR_YELLOW);
+		Message1(DLG_WITCH_11_D);
+		Message2(DLG_WITCH_12, COLOR_YELLOW);
+		Message1(DLG_WITCH_13_D);
+		Message2(DLG_WITCH_14, COLOR_YELLOW);
+		Message1(DLG_WITCH_15_D);
+		ObjSet(witchIdx, O_STATUS, 1);
+	}
+}
+
+func UseObject_329(idx)
+{
+	witchIdx = ObjFind(329);
+	witchStatus = ObjGet(witchIdx, O_STATUS);
+	if (witchStatus==1)
+	{
+		if (TryUseItem(idx, 114, 1, 1))
+		{
+			Message1(DLG_WITCH_17_D);
+			Message2(DLG_WITCH_18, COLOR_YELLOW);
+			Message2(DLG_WITCH_19, COLOR_YELLOW);
+			Message2(DLG_WITCH_20, COLOR_YELLOW);
+			Message2(DLG_WITCH_21, COLOR_YELLOW);
+			Message2(DLG_WITCH_22, COLOR_YELLOW);
+			Message1(DLG_WITCH_23_D);
+			ObjSet(witchIdx, O_STATUS, 2);
+		}
+	}
+}
+
+func CollideObject_415_1()
+{
+	witchIdx = ObjFind(329);
+	witchStatus = ObjGet(witchIdx, O_STATUS);
+	if (witchStatus<3)
+	{
+		blockIdx = BrushFind(417);
+		BrushSet(blockIdx, B_DRAW, 0);
+		GameCommand(CMD_REFRESH);
+		Message2(DLG_WITCH_16, COLOR_YELLOW);
+		CM_EnterJump(-1, CM_DEFPOW);
+	}
+}
+
+func CollideObject_416_1()
+{
+	blockIdx = BrushFind(417);
+	BrushSet(blockIdx, B_DRAW, 2);
+	GameCommand(CMD_REFRESH);
 }
 
 /////////////////////////////////////////////////////////////////////////////////
