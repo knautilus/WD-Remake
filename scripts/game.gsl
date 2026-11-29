@@ -42,6 +42,7 @@
 #def	OBJ_134			"A pacman toy"
 #def	OBJ_135			"Parchment paper"
 #def	OBJ_136			"A clockwork key"
+#def	OBJ_137			"A witches broom"
 
 // Dialogs
 
@@ -67,6 +68,7 @@
 #def	TXT_EYE			"You plug the eye of\nthe tiger back into\nit's socket and it's\nmouth opens"
 #def	TXT_TUNNEL_DOOR_D	"Hey, it opens. I wonder\nwhere it leads?"	
 #def	TXT_SLEEPING		"The sleeping potion\nsmashes releasing\na potent cloud\nof vapour."
+#def	TXT_CUT_ROPE		"With a swift slice from\nthe Cutlass, Dizzy cuts\nthe rope!"
 
 #def	TXT_DEATH_BAT		"You were killed\nby a bat"
 #def	TXT_DEATH_SPIDER	"You're bitten by\na spider!"
@@ -179,6 +181,16 @@
 #def	DLG_WITCH_21 	"No, my cape and hat\nare waterproof."
 #def	DLG_WITCH_22 	"The brim on this hat...\nIt keeps the rain off\nand is so much better\nthan a brolly."
 #def	DLG_WITCH_23_D	"Um... I might have\nto rethink this, I'll\nbe back, you haven't\nseen the last of me."
+
+#def	DLG_WITCH_24_L	"Finally you're here.\nThat cutlass looks\nlike it'll do the job."
+#def	DLG_WITCH_25	"I see you're back, and\nyou've brought a friend\nwith you this time, and\na cutlass - seriously?!"
+#def	DLG_WITCH_26_L	"I'm not scared of you. Quick\nDizzy, do your thing...\nbefore she turns me into\na mouse or something."
+
+#def	DLG_WITCH_27	"Arhhh..."
+#def	DLG_WITCH_28_L	"Brilliant. It worked.\nLike an A Team!"
+#def	DLG_WITCH_29_D	"Oh Yes... I love it when\na plan comes together!"
+#def	DLG_WITCH_30_L	"What now?"
+#def	DLG_WITCH_31_D	"Get yourself to the\nemerald throne room\nand I'll rescue Pogie."
 
 #def	DLG_VILLAGER	"Hi!"
 
@@ -433,6 +445,24 @@
 #def	DLG_DYLAN_18	"That's easy for you to say,\nyou're a great boxer."
 #def	DLG_DYLAN_19_D	"And you're a lion!\nDon't worry I'll try help."
 #def	DLG_DYLAN_20	"Oh, thank you."
+
+#def	DLG_DYLAN_21	"Did you find the Wizard?\nHe's must be so great,\nso powerful, so generous..."
+#def	DLG_DYLAN_22_D	"Actually, he was very\ndisappointing. He won't\nhelp me, until I defeat\nThe Wicked Witch of the\nWest. How can I do that?"
+#def	DLG_DYLAN_23	"You need to melt her with\nwater. She hates water.\nJust push her in a river,\nor throw water on her."
+#def	DLG_DYLAN_24_D	"I wish I'd met you earlier,\nyou would have saved me a\nlot of time. Sadly however,\nI've tried it already!  "
+#def	DLG_DYLAN_25	"What did you do?"
+#def	DLG_DYLAN_26_D	"I threw a bucket of water\non her, but she's wearing\na water proof raincoat."
+#def	DLG_DYLAN_27	"Um... She's not so stupid.\nWait... I've got an idea..."
+#def	DLG_DYLAN_28_D	" Yes? "
+#def	DLG_DYLAN_29	"Could you drop something \non her? Something\nreally heavy."
+#def	DLG_DYLAN_30_D	"There's a chandelier in the\nroom. It's attached to a\nrope to raise and lower it."
+#def	DLG_DYLAN_31	"That's it. I'll get her\nto stand under it, and\nyou cut the rope."
+#def	DLG_DYLAN_32_D	"That's very\nbrave of you!"
+#def	DLG_DYLAN_33	"Have you got\na better idea?"
+#def	DLG_DYLAN_34_D	" No. "
+#def	DLG_DYLAN_35	"Well that's sorted then.\nI'll go to castle dread\nand wait for you there."
+#def	DLG_DYLAN_36	"I'll hide nearby until you\nget there with something\nto cut the rope."
+#def	DLG_DYLAN_37_D	"Great plan. I'll see\nyou there. Be careful\nand stay brave!"
 
 #def	DLG_PIRATE_1	"Oi! Matey, I ain't seen\nlikes of ya before."
 #def	DLG_PIRATE_2_D	"Er. No, I'm new\naround here."

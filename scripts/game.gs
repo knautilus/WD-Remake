@@ -87,6 +87,7 @@ func ObjectsSetNames()
 	ObjSetName(ObjFind(134), OBJ_134);
 	ObjSetName(ObjFind(135), OBJ_135);
 	ObjSetName(ObjFind(136), OBJ_136);
+	ObjSetName(ObjFind(137), OBJ_137);
 }
 
 /////////////////////////////////////////////////////////////////////////////////
@@ -1544,6 +1545,45 @@ func ActionObject_313()
 		Message2(DLG_DYLAN_18);
 		Message1(DLG_DYLAN_19_D);
 		Message2(DLG_DYLAN_20);
+		ObjSet(dylanIdx, O_STATUS, 2);
+	}
+	else if (dylanStatus==2)
+	{
+		witchIdx = ObjFind(329);
+		witchStatus = ObjGet(witchIdx, O_STATUS);
+		if (witchStatus==2)
+		{
+			Message2(DLG_DYLAN_21);
+			Message1(DLG_DYLAN_22_D);
+			Message2(DLG_DYLAN_23);
+			Message1(DLG_DYLAN_24_D);
+			Message2(DLG_DYLAN_25);
+			Message1(DLG_DYLAN_26_D);
+			Message2(DLG_DYLAN_27);
+			Message1(DLG_DYLAN_28_D);
+			Message2(DLG_DYLAN_29);
+			Message1(DLG_DYLAN_30_D);
+			Message2(DLG_DYLAN_31);
+			Message1(DLG_DYLAN_32_D);
+			Message2(DLG_DYLAN_33);
+			Message1(DLG_DYLAN_34_D);
+			Message2(DLG_DYLAN_35);
+			Message1(DLG_DYLAN_36);
+			Message2(DLG_DYLAN_37_D);
+			ObjSet(dylanIdx, O_STATUS, 3);
+			ObjSet(dylanIdx, O_DISABLE, 1);
+			coinIdx = ObjFind(419);
+			ObjSet(coinIdx, O_DISABLE, 0);
+			ObjSet(witchIdx, O_STATUS, 3);
+		}
+		else
+		{
+			Message2(DLG_DYLAN_16);
+			Message1(DLG_DYLAN_17_D);
+			Message2(DLG_DYLAN_18);
+			Message1(DLG_DYLAN_19_D);
+			Message2(DLG_DYLAN_20);
+		}
 	}
 }
 
@@ -2535,16 +2575,11 @@ func UseObject_329(idx)
 
 func CollideObject_415_1()
 {
-	witchIdx = ObjFind(329);
-	witchStatus = ObjGet(witchIdx, O_STATUS);
-	if (witchStatus<3)
-	{
-		blockIdx = BrushFind(417);
-		BrushSet(blockIdx, B_DRAW, 0);
-		GameCommand(CMD_REFRESH);
-		Message2(DLG_WITCH_16, COLOR_YELLOW);
-		CM_EnterJump(-1, CM_DEFPOW);
-	}
+	blockIdx = BrushFind(417);
+	BrushSet(blockIdx, B_DRAW, 0);
+	GameCommand(CMD_REFRESH);
+	Message2(DLG_WITCH_16, COLOR_YELLOW);
+	CM_EnterJump(-1, CM_DEFPOW);
 }
 
 func CollideObject_416_1()
@@ -2552,13 +2587,22 @@ func CollideObject_416_1()
 	blockIdx = BrushFind(417);
 	BrushSet(blockIdx, B_DRAW, 2);
 	GameCommand(CMD_REFRESH);
+	witchIdx = ObjFind(329);
+	witchStatus = ObjGet(witchIdx, O_STATUS);
+	if (witchStatus==4)
+	{
+		Message2(DLG_WITCH_24_L);
+		Message2(DLG_WITCH_25, COLOR_YELLOW);
+		Message2(DLG_WITCH_26_L);
+		ObjSet(witchIdx, O_STATUS, 5);
+	}	
 }
 
 func UseObject_418(idx)
 {
 	witchIdx = ObjFind(329);
 	witchStatus = ObjGet(witchIdx, O_STATUS);
-	if (witchStatus<3)
+	if (witchStatus<5)
 	{
 		if (TryUseItem(idx, 133))
 		{
@@ -2566,6 +2610,82 @@ func UseObject_418(idx)
 			CM_EnterJump(-1, CM_DEFPOW);
 		}
 	}
+	else if (witchStatus==5)
+	{
+		if (TryUseItem(idx, 133, 1))
+		{
+			WaitFrames(24);
+			chandelierIdx = ObjFind(421);
+			ObjSet(chandelierIdx, O_Y, ObjGet(chandelierIdx, O_Y) + 1);
+			WaitFrames(24);
+
+			Message0(TXT_CUT_ROPE);
+
+			candle1Idx = BrushFind(422);
+			candle2Idx = BrushFind(423);
+			topIdx = BrushFind(426);
+			ropeIdx = ObjFind(418);
+			BrushSet(candle1Idx, B_DRAW, 0);
+			BrushSet(candle2Idx, B_DRAW, 0);
+			BrushSet(topIdx, B_DRAW, 0);
+			ObjSet(ropeIdx, O_DISABLE, 1);
+			ObjSet(chandelierIdx, O_TARGET, 424);
+
+			GameCommand(CMD_REFRESH);
+		}
+	}
 }
 
+func OpenRoom_1_3()
+{
+	witchIdx = ObjFind(329);
+	witchStatus = ObjGet(witchIdx, O_STATUS);
+	if (witchStatus==3 && InventoryHasItem(133))
+	{
+		dylanIdx = ObjFind(420);
+		ObjSet(dylanIdx, O_DISABLE, 0);
+		ObjSet(witchIdx, O_STATUS, 4);
+	}
+}
+
+func UpdateRoom_1_3()
+{
+	chandelierIdx = ObjFind(421);
+	AIUpdateTrain(chandelierIdx);
+	if (ObjGet(chandelierIdx, O_TARGET) == 426)
+	{
+		fid = gs_fid( "KillWitch" );
+		if(fid!=-1)	ScrRequest(fid);
+	}
+}
+
+func KillWitch()
+{
+	chandelierIdx = ObjFind(421);
+	ObjSet(chandelierIdx, O_TARGET, 0);
+
+	Message2(DLG_WITCH_27, COLOR_YELLOW);
+
+	ObjSet(chandelierIdx, O_DISABLE, 1);
+	
+	witchIdx = ObjFind(329);
+	ObjSet(witchIdx, O_DISABLE, 1);
+
+	wallIdx = ObjFind(415);
+	ObjSet(wallIdx, O_DISABLE, 1);
+
+	broomIdx = ObjFind(137);
+	ObjSet(broomIdx, O_DISABLE, 0);
+
+	Message2(DLG_WITCH_28_L);
+	Message1(DLG_WITCH_29_D);
+	Message2(DLG_WITCH_30_L);
+	Message1(DLG_WITCH_31_D);
+
+	dylanIdx = ObjFind(420);
+	ObjSet(dylanIdx, O_DISABLE, 1);
+
+	coinIdx = ObjFind(427);
+	ObjSet(coinIdx, O_DISABLE, 0);
+}
 /////////////////////////////////////////////////////////////////////////////////
