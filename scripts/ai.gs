@@ -18,6 +18,7 @@
 // Waypoint object:
 // O_USER = delay value (O_WAYPOINTMOVEDELAY)
 // O_USER+1 = flip value (O_WAYPOINTFLIP)
+// O_USER+2 = speed value (O_WAYPOINTSPEED)
 /////////////////////////////////////////////////////////////////////////////////
 func AIUpdateTrain( idx )
 {
@@ -29,7 +30,7 @@ func AIUpdateTrain( idx )
 	idx2 = ObjFind(id2);
 	if(idx2==-1) return;
 	if(!IsUpdate(ObjGet(idx2,O_WAYPOINTMOVEDELAY))) return;
-	speed = 1;
+	speed = MAX(1, ObjGet(idx2, O_WAYPOINTSPEED));
 	flip = ObjGet(idx2,O_WAYPOINTFLIP);
 	x2 = ObjGet(idx2,O_X);
 	y2 = ObjGet(idx2,O_Y);

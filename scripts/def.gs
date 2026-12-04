@@ -98,6 +98,7 @@
 // object variables starting from O_USER=32 up to O_MAX=48
 #def O_WAYPOINTMOVEDELAY	32	// delay value for class waypoint, used in AIUpdateTrain()
 #def O_WAYPOINTFLIP			33	// flip value for class waypoint, used in AIUpdateTrain()
+#def O_WAYPOINTSPEED		34	// speed value for class waypoint, used in AIUpdateTrain()
 
 #def O_BUBBLESPEED 	32	// bubble moving speed, set at spawn time, used in AIUpdateBubbles()
 #def O_BUBBLETIME 	33	// bubble life time, growing each cycle, used in AIUpdateBubbles()

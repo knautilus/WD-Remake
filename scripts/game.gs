@@ -2623,7 +2623,7 @@ func UseObject_418(idx)
 
 			candle1Idx = BrushFind(422);
 			candle2Idx = BrushFind(423);
-			topIdx = BrushFind(426);
+			topIdx = BrushFind(428);
 			ropeIdx = ObjFind(418);
 			BrushSet(candle1Idx, B_DRAW, 0);
 			BrushSet(candle2Idx, B_DRAW, 0);
@@ -2687,5 +2687,14 @@ func KillWitch()
 
 	coinIdx = ObjFind(427);
 	ObjSet(coinIdx, O_DISABLE, 0);
+}
+
+func UseObject_429(idx)
+{
+	if (TryUseItem(idx, 124, 1))
+	{
+		wardrobeIdx = ObjFind(429);
+		ObjSet(wardrobeIdx, O_FRAME, 2);
+	}	
 }
 /////////////////////////////////////////////////////////////////////////////////
