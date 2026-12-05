@@ -89,6 +89,17 @@
 #def	DLG_POGIE_3_D	"Don't worry Pogie,\nI'll keep you safe."
 #def	DLG_POGIE_4		"Squeak! Squeak..."
 
+#def	DLG_POGIE_5_D	"Pogie. Are you\nin there?"
+#def	DLG_POGIE_6		"Squeak! Squeak!"
+#def	DLG_POGIE_7_D	"Don't worry. I'll find\na way to rescue you."
+
+#def	DLG_POGIE_8_D	"Let's see if this works."
+#def	DLG_POGIE_9		"Squeak."
+#def	DLG_POGIE_10_D	"Great. It fits! Let's go\nand see the Wizard now."
+#def	DLG_POGIE_11	"Squeak. Squeak."
+#def	DLG_POGIE_12_D	"Just follow the Red Brick\nRoad to Munchkin Village\nand then follow the Yellow\nBrick Road to Emerald City."
+#def	DLG_POGIE_13	"Squeak."
+
 #def	DLG_MAYOR_1		"Oh my! Oh my! You've\nlanded on the wicked\nwitch of the east!"
 #def	DLG_MAYOR_2_D	"Who are you?"
 #def	DLG_MAYOR_3		"I'm Boq the Munchkin mayor.\nYou appear to have crushed\nthe witch! Who are you?"

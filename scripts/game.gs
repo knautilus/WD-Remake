@@ -2657,6 +2657,13 @@ func UpdateRoom_1_3()
 		fid = gs_fid( "KillWitch" );
 		if(fid!=-1)	ScrRequest(fid);
 	}
+
+	pogieIdx = ObjFind(430);
+	AIUpdateSnake(pogieIdx);
+	if (ObjGet(pogieIdx, O_X) <= 248)
+	{
+		ObjSet(pogieIdx, O_DISABLE, 1);
+	}
 }
 
 func KillWitch()
@@ -2689,12 +2696,35 @@ func KillWitch()
 	ObjSet(coinIdx, O_DISABLE, 0);
 }
 
+// Wardrobe
+func ActionObject_429()
+{
+	if (InventoryHasItem(124))
+	{
+		ActionItem();
+	}
+	else
+	{
+		Message1(DLG_POGIE_5_D);
+		Message2(DLG_POGIE_6);
+		Message1(DLG_POGIE_7_D);
+	}
+}
+
 func UseObject_429(idx)
 {
-	if (TryUseItem(idx, 124, 1))
+	if (TryUseItem(idx, 124, 1, 1))
 	{
+		Message1(DLG_POGIE_8_D);
+		Message2(DLG_POGIE_9);
+		Message1(DLG_POGIE_10_D);
+		Message2(DLG_POGIE_11);
+		Message1(DLG_POGIE_12_D);
+		Message2(DLG_POGIE_13);
 		wardrobeIdx = ObjFind(429);
-		ObjSet(wardrobeIdx, O_FRAME, 2);
-	}	
+		ObjSet(wardrobeIdx, O_FRAME, 1);
+		pogieIdx = ObjFind(430);
+		ObjSet(pogieIdx, O_DISABLE, 0);
+	}
 }
 /////////////////////////////////////////////////////////////////////////////////

@@ -324,6 +324,8 @@ func AIUpdateSnake( idx )
 {
 	if (idx==-1) return;
 
+	if(ObjGet(idx,O_DISABLE)) return;
+
 	speedx = MIN(10, MAX(1, ObjGet(idx,O_SPEEDX)));
 	delayx = 11-speedx;
 
@@ -335,10 +337,12 @@ func AIUpdateSnake( idx )
 	l = ObjGet(idx,O_BOUNDLEFT);
 	r = ObjGet(idx,O_BOUNDRIGHT);
 	dirx = ObjGet(idx, O_DIRX);
+	if (dirx == 0)
+		dirx = -1;
 	x = ObjGet(idx,O_X);
 	y = ObjGet(idx,O_Y);
 
-	if (AI_CheckWalkX(idx))
+	if (AI_CheckWalkX(idx, dirx))
 	{
 		x += dirx*CM_STEPX;
 		ObjSet(idx,O_X,x);
@@ -536,15 +540,13 @@ func AI_CheckCollidersSnap( idx )
 	return snap;
 }
 
-func AI_CheckWalkX( idx )
+func AI_CheckWalkX( idx, dir )
 {
 	x1=0;y1=0;x2=0;y2=0;
 	MakeBB(idx,&x1,&y1,&x2,&y2);
-	dir = ObjGet(idx, O_DIRX);
-	if(dir==1)
+	if (dir==1)
 		return MaterialCheckFree( x2,y1,x2+CM_STEPX,y2-8 );
-	else
-	if(dir==-1)
+	else if (dir==-1)
 		return MaterialCheckFree( x1-CM_STEPX,y1,x1,y2-8 );
 	else
 		return false;
