@@ -2694,6 +2694,8 @@ func KillWitch()
 
 	coinIdx = ObjFind(427);
 	ObjSet(coinIdx, O_DISABLE, 0);
+
+	RoomSet(23,4,R_STATUS,2);
 }
 
 // Wardrobe
@@ -2725,6 +2727,46 @@ func UseObject_429(idx)
 		ObjSet(wardrobeIdx, O_FRAME, 1);
 		pogieIdx = ObjFind(430);
 		ObjSet(pogieIdx, O_DISABLE, 0);
+		RoomSet(23,4,R_STATUS,3);
 	}
 }
+
+func OpenRoom_23_4()
+{
+	status = RoomGet(23,4,R_STATUS);
+	if (status == 0)
+	{
+		WaitFrames(24);
+		Message2(DLG_THEO_1, COLOR_YELLOW);
+		Message1(DLG_THEO_2_D);
+		Message2(DLG_THEO_3, COLOR_YELLOW);
+		Message1(DLG_THEO_4_D);
+		Message2(DLG_THEO_5, COLOR_YELLOW);
+		Message1(DLG_THEO_6_D);
+		Message2(DLG_THEO_7, COLOR_YELLOW);
+		Message1(DLG_THEO_8_D);
+		Message2(DLG_THEO_9, COLOR_YELLOW);
+		Message1(DLG_THEO_10_D);
+		Message2(DLG_THEO_11, COLOR_YELLOW);
+		Message1(DLG_THEO_12_D);
+		Message2(DLG_THEO_13, COLOR_YELLOW);
+		RoomSet(23,4,R_STATUS,1);
+	}
+	else if (status == 1)
+	{
+		WaitFrames(24);
+		Message2(DLG_THEO_14, COLOR_YELLOW);
+		Message1(DLG_THEO_15_D);
+		Message2(DLG_THEO_16, COLOR_YELLOW);
+	}
+	else if (status == 2)
+	{
+		WaitFrames(24);
+		Message2(DLG_THEO_17, COLOR_YELLOW);
+		Message1(DLG_THEO_18_D);
+		Message2(DLG_THEO_19, COLOR_YELLOW);
+		Message1(DLG_THEO_20_D);
+	}
+}
+
 /////////////////////////////////////////////////////////////////////////////////

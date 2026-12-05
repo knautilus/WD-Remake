@@ -634,3 +634,8 @@
 #def	DLG_THEO_14		"You have returned, but\nwithout the witches\nbroomstick?"
 #def	DLG_THEO_15_D	"It's not easy\nkilling a witch."
 #def	DLG_THEO_16		"You found it easy enough\nthe first time. Now go."
+
+#def	DLG_THEO_17		"You may have the Witches\nbroom, but where is your\npet Pogie?
+#def	DLG_THEO_18_D	"Locked in a wardrobe\nin her castle.
+#def	DLG_THEO_19		"So you left him? Well\nI don't help those that\ndon't help their friends!
+#def	DLG_THEO_20_D	"Um... I'm having\ndoubts about just\nhow great you are.
