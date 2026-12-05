@@ -2695,6 +2695,9 @@ func KillWitch()
 	coinIdx = ObjFind(427);
 	ObjSet(coinIdx, O_DISABLE, 0);
 
+	dylan2Idx = ObjFind(431);
+	ObjSet(dylan2Idx, O_DISABLE, 0);
+
 	RoomSet(23,4,R_STATUS,2);
 }
 
@@ -2727,16 +2730,24 @@ func UseObject_429(idx)
 		ObjSet(wardrobeIdx, O_FRAME, 1);
 		pogieIdx = ObjFind(430);
 		ObjSet(pogieIdx, O_DISABLE, 0);
+		pogie2Idx = ObjFind(435);
+		ObjSet(pogie2Idx, O_DISABLE, 0);
 		RoomSet(23,4,R_STATUS,3);
 	}
 }
 
 func OpenRoom_23_4()
 {
+	ScrRequest( gs_fid("WizardScene") );
+}
+
+func WizardScene()
+{
 	status = RoomGet(23,4,R_STATUS);
+	println(status);
 	if (status == 0)
 	{
-		WaitFrames(24);
+		WaitFrames(48);
 		Message2(DLG_THEO_1, COLOR_YELLOW);
 		Message1(DLG_THEO_2_D);
 		Message2(DLG_THEO_3, COLOR_YELLOW);
@@ -2754,14 +2765,14 @@ func OpenRoom_23_4()
 	}
 	else if (status == 1)
 	{
-		WaitFrames(24);
+		WaitFrames(48);
 		Message2(DLG_THEO_14, COLOR_YELLOW);
 		Message1(DLG_THEO_15_D);
 		Message2(DLG_THEO_16, COLOR_YELLOW);
 	}
 	else if (status == 2)
 	{
-		WaitFrames(24);
+		WaitFrames(48);
 		Message2(DLG_THEO_17, COLOR_YELLOW);
 		Message1(DLG_THEO_18_D);
 		Message2(DLG_THEO_19, COLOR_YELLOW);
@@ -2769,4 +2780,47 @@ func OpenRoom_23_4()
 	}
 }
 
+func UpdateRoom_23_4()
+{
+	pogieIdx = ObjFind(435);
+	AIUpdateSnake(pogieIdx);
+	pogieStatus = ObjGet(pogieIdx, O_STATUS);
+	if (pogieStatus < 4)
+	{
+		if (ObjGet(pogieIdx, O_X) == 6000)
+		{
+			ObjSet(pogieIdx, O_STATUS, pogieStatus+1);
+		}
+	}
+	else if (pogieStatus == 4)
+	{
+		ScrRequest( gs_fid("PogieScene") );
+	}
+}
+
+func PogieScene()
+{
+	curtainsIdx = ObjFind(432);
+	ObjSet(curtainsIdx, O_FRAME, 1);
+	pogieIdx = ObjFind(435);
+	ObjSet(pogieIdx, O_DISABLE, 1);
+	Message1(DLG_POGIE_14_D);
+	Message2(DLG_POGIE_15);
+	Message1(DLG_POGIE_16_D);
+	ObjSet(curtainsIdx, O_FRAME, 2);
+	doorIdx = ObjFind(433);
+	ObjSet(doorIdx, O_MATERIAL, MAT_DOOR);
+	ObjSet(pogieIdx, O_STATUS, 5);
+}
+
+func ActionObject_433()
+{
+	ClosedDoor();
+}
+
+func UpdateRoom_23_3()
+{
+	pogieIdx = ObjFind(436);
+	AIUpdateSnake(pogieIdx);
+}
 /////////////////////////////////////////////////////////////////////////////////
